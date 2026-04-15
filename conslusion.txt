@@ -1,0 +1,82 @@
+CONCLUSIONES DEL PROYECTO - Generación y Clasificación de Datos
+Módulo: Conceptos Fundamentales de Programación
+Autor: Yuber Sierra
+
+========================================================================
+1. LO APRENDIDO DURANTE EL DESARROLLO DEL PROYECTO
+========================================================================
+
+Durante el desarrollo de este proyecto se reforzaron y ampliaron varios
+conceptos fundamentales de programación en Java:
+
+- Manejo de archivos de texto plano (lectura y escritura con BufferedReader,
+  PrintWriter y la API java.nio.file.Files), lo que permitió comprender
+  cómo persistir y recuperar información sin depender de bases de datos.
+
+- Uso de colecciones (Map, List) y la API de Streams de Java 8 para
+  filtrar, transformar y ordenar datos de manera concisa y expresiva.
+
+- Diseño orientado a objetos: separación de responsabilidades en clases
+  independientes (Producto, Vendedor, GenerateInfoFiles, main), aplicando
+  el principio de responsabilidad única.
+
+- Generación de datos pseudoaleatorios con la clase Random, útil para
+  construir escenarios de prueba reproducibles sin intervención del usuario.
+
+- Documentación de código mediante estándares Javadoc, comprendiendo la
+  importancia de describir el propósito, parámetros y excepciones de cada
+  método para facilitar el mantenimiento del software.
+
+- Validación de datos de entrada: detección de formatos incorrectos,
+  identificadores inexistentes y valores negativos, mejorando la robustez
+  del programa ante archivos con errores.
+
+========================================================================
+2. POSIBLES APLICACIONES EN LA VIDA PROFESIONAL
+========================================================================
+
+Las habilidades practicadas en este proyecto tienen aplicación directa
+en múltiples escenarios profesionales:
+
+- Procesamiento de reportes y archivos de intercambio de datos (CSV, TXT)
+  es una tarea cotidiana en sistemas empresariales, integraciones entre
+  plataformas y análisis de datos.
+
+- La generación automatizada de datos de prueba es una práctica esencial
+  en equipos de desarrollo ágil y en la escritura de pruebas unitarias e
+  integración, reduciendo la dependencia de datos reales sensibles.
+
+- El patrón de cargar datos en memoria (usando mapas), procesarlos y
+  generar reportes ordenados es la base de muchos sistemas de Business
+  Intelligence y generación de informes ejecutivos.
+
+- La validación de archivos de entrada es fundamental en sistemas que
+  reciben datos de fuentes externas (EDI, transferencias bancarias,
+  sincronizaciones entre ERPs), donde un dato corrupto puede generar
+  errores en cascada.
+
+========================================================================
+3. DIFICULTADES PRESENTADAS DURANTE EL DESARROLLO
+========================================================================
+
+- Conflictos de nombres de clase: al separar las clases Producto y Vendedor
+  en archivos independientes, el compilador detectó definiciones duplicadas
+  porque originalmente estaban en el mismo archivo que la clase main.
+  Se resolvió eliminando las definiciones internas del archivo principal.
+
+- Restricción del nombre de clase: Java exige que una clase pública tenga
+  exactamente el mismo nombre que su archivo. La clase main (en minúscula,
+  según los requisitos del enunciado) generó un conflicto con el archivo
+  Main.java. Se resolvió eliminando el modificador public de la clase,
+  lo cual es válido en Java para clases de aplicación.
+
+- Sensibilidad a mayúsculas en sistemas de archivos: en Windows el sistema
+  de archivos no distingue mayúsculas de minúsculas, lo que puede ocultar
+  errores de nomenclatura que sí aparecerían al desplegar el proyecto en
+  un servidor Linux. Esto refuerza la importancia de respetar las
+  convenciones de nombres desde el inicio.
+
+- Manejo de líneas vacías y formatos irregulares en los archivos CSV:
+  los archivos generados incluyen un punto y coma al final de cada línea
+  de venta, lo que requirió un manejo cuidadoso al hacer split(";") para
+  evitar índices fuera de rango.
